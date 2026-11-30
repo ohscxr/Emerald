@@ -33,6 +33,9 @@ export const MENU=[
 ["Elderflower Fizz","Sparkling water and elderflower syrup",40]]}
 ];
 
+
+
+
 export const find=k=>{const [a,b]=k.split("-");return MENU[a].i[b]};
 export const cntOf=t=>Object.values(t.items).reduce((a,b)=>a+b,0);
 export const subOf=t=>Object.keys(t.items).reduce((a,k)=>a+find(k)[2]*t.items[k],0);
