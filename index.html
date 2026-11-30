@@ -116,7 +116,7 @@ aside{position:sticky;top:calc(16px + env(safe-area-inset-top,0px))}
 <script type="module">
 import {MENU,find,cntOf,subOf,totOf,apply} from "./ops.js";
 // After deploying the Worker, paste its URL here (no trailing slash):
-const API="https://emerald-tabs.YOUR-SUBDOMAIN.workers.dev";
+const API="https://emerald.scarishawt.workers.dev";
 let S={v:-1,tables:[],next:1,closed:{n:0,t:0}},active=null,pin="",inflight=0,timer=null,pending=null;
 try{pin=localStorage.getItem("emerald-pin")||""}catch(e){}
 const $=id=>document.getElementById(id);
