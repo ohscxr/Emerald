@@ -17,6 +17,8 @@ export class Emerald{
   }
 }
 
+
+
 export default{
   async fetch(req,env){
     // ALLOWED_ORIGIN = your Pages origin, e.g. https://yourname.github.io (no path)
