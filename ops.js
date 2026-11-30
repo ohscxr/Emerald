@@ -33,15 +33,13 @@ export const MENU=[
 ["Elderflower Fizz","Sparkling water and elderflower syrup",40]]}
 ];
 
-
-
-
 export const find=k=>{const [a,b]=k.split("-");return MENU[a].i[b]};
 export const cntOf=t=>Object.values(t.items).reduce((a,b)=>a+b,0);
 export const subOf=t=>Object.keys(t.items).reduce((a,k)=>a+find(k)[2]*t.items[k],0);
 export const totOf=t=>subOf(t)*(1+t.tip/100);
 // Shared by the browser (optimistic UI) and the Worker (source of truth).
 export function apply(S,o){
+  S.servers=S.servers||[];S.pay=S.pay||{};if(S.commission==null)S.commission=0;
   const t=S.tables.find(x=>x.id===o.id);
   switch(o.type){
     case"add":
@@ -53,7 +51,16 @@ export function apply(S,o){
     case"tip":if(t)t.tip=[0,15,18,20].includes(o.v)?o.v:0;break;
     case"split":if(t)t.split=Math.min(50,Math.max(1,(o.v|0)||1));break;
     case"clear":if(t)t.items={};break;
-    case"pay":if(t&&cntOf(t)){S.closed.n++;S.closed.t+=totOf(t)}
+    case"server+":
+      if(!S.servers.some(x=>x.id===o.id)&&String(o.name||"").trim())S.servers.push({id:String(o.id).slice(0,40),name:String(o.name).trim().slice(0,24)});break;
+    case"server-":
+      S.servers=S.servers.filter(x=>x.id!==o.id);S.tables.forEach(x=>{if(x.server===o.id)x.server=null});break;
+    case"assign":if(t)t.server=S.servers.some(x=>x.id===o.sid)?o.sid:null;break;
+    case"comm":S.commission=Math.min(100,Math.max(0,+o.v||0));break;
+    case"pay":if(t&&cntOf(t)){S.closed.n++;S.closed.t+=totOf(t);
+      const sv=S.servers.find(x=>x.id===t.server),k=sv?sv.id:"none";
+      const p=S.pay[k]||(S.pay[k]={name:sv?sv.name:"Unassigned",n:0,sales:0,tips:0});
+      p.n++;p.sales+=subOf(t);p.tips+=subOf(t)*t.tip/100}
     case"void":if(t)S.tables=S.tables.filter(x=>x!==t);break;
   }
   return S;

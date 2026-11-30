@@ -5,8 +5,9 @@ export class Emerald{
   constructor(ctx){this.ctx=ctx}
   async fetch(req){
     let S=(await this.ctx.storage.get("s"))||{v:0,tables:[],next:1,closed:{n:0,t:0}};
+    S.servers=S.servers||[];S.pay=S.pay||{};if(S.commission==null)S.commission=0;
     const day=new Date().toISOString().slice(0,10);
-    if(S.day!==day){S.day=day;S.closed={n:0,t:0}}
+    if(S.day!==day){S.day=day;S.closed={n:0,t:0};S.pay={}}
     if(req.method==="POST"){
       const {op}=await req.json();
       apply(S,op);S.v++;
