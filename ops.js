@@ -30,7 +30,7 @@ export const MENU=[
 {n:"Non Alcoholic",i:[
 ["Cranberry Spritz","Cranberry juice and sparkling water",40],
 ["Roy Rogers","Cola, grenadine syrup, maraschino cherry",40],
-["Elderflower Fizz","Sparkling water and elderflower syrup",40]]}
+["Elderflower Fizz","Sparkling water and elderflower syrup",40]]
 ];
 
 export const find=k=>{const [a,b]=k.split("-");return MENU[a].i[b]};
