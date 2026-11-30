@@ -33,6 +33,8 @@ export const MENU=[
 ["Elderflower Fizz","Sparkling water and elderflower syrup",40]]}
 ];
 
+// Flat split: servers keep 40% of sales as commission, the business keeps 60%.
+export const COMMISSION=0.4;
 export const find=k=>{const [a,b]=k.split("-");return MENU[a].i[b]};
 export const cntOf=t=>Object.values(t.items).reduce((a,b)=>a+b,0);
 export const subOf=t=>Object.keys(t.items).reduce((a,k)=>a+find(k)[2]*t.items[k],0);
@@ -56,7 +58,6 @@ export function apply(S,o){
     case"server-":
       S.servers=S.servers.filter(x=>x.id!==o.id);S.tables.forEach(x=>{if(x.server===o.id)x.server=null});break;
     case"assign":if(t)t.server=S.servers.some(x=>x.id===o.sid)?o.sid:null;break;
-    case"comm":S.commission=Math.min(100,Math.max(0,+o.v||0));break;
     case"pay":if(t&&cntOf(t)){S.closed.n++;S.closed.t+=totOf(t);
       const sv=S.servers.find(x=>x.id===t.server),k=sv?sv.id:"none";
       const p=S.pay[k]||(S.pay[k]={name:sv?sv.name:"Unassigned",n:0,sales:0,tips:0});

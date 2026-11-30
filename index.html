@@ -103,7 +103,7 @@ details.servers summary{cursor:pointer;font-weight:600;color:var(--accent)}
     <details class="servers" id="servers"><summary>Servers &amp; earnings</summary>
       <div class="add" style="margin-top:10px"><input id="sname" maxlength="24" aria-label="Server name" placeholder="Server name"><button id="sadd" type="button">Add server</button></div>
       <div class="chips" id="roster"></div>
-      <div class="row"><label for="comm">Commission (% of sales)</label><input id="comm" type="number" min="0" max="100" step="0.5" value="0"></div>
+      <p class="sales">Commission: servers keep 40% of sales, the business keeps 60%. Tips go to the server.</p>
       <div class="scroll"><table class="earn" id="earn"></table></div>
     </details>
   </div>
@@ -134,9 +134,9 @@ details.servers summary{cursor:pointer;font-weight:600;color:var(--accent)}
 <a class="bar off" id="bar" href="#summary"><span id="barCount">0 items</span><span id="barTotal">$0.00</span></a>
 
 <script type="module">
-import {MENU,find,cntOf,subOf,totOf,apply} from "./ops.js";
+import {MENU,COMMISSION,find,cntOf,subOf,totOf,apply} from "./ops.js";
 // After deploying the Worker, paste its URL here (no trailing slash):
-const API0="https://emerald-tabs.YOUR-SUBDOMAIN.workers.dev";
+const API0="https://emerald.scarishawt.workers.dev";
 const API=API0.replace(/\/+$/,"");
 let S={v:-1,tables:[],next:1,closed:{n:0,t:0},servers:[],pay:{},commission:0},active=null,pin="",inflight=0,timer=null,pending=null;
 try{pin=localStorage.getItem("emerald-pin")||""}catch(e){}
@@ -184,12 +184,11 @@ function render(){
 }
 
 function renderServers(){
-  const sv=S.servers||[],rate=S.commission||0,rows=Object.values(S.pay||{});
+  const sv=S.servers||[],rows=Object.values(S.pay||{});
   $("roster").innerHTML=sv.length?sv.map(s=>`<span class="chip">${esc(s.name)}<button type="button" data-rm="${s.id}" aria-label="Remove ${esc(s.name)}">×</button></span>`).join(""):'<span class="none">No servers yet.</span>';
-  if(document.activeElement!==$("comm"))$("comm").value=rate;
   let n=0,sa=0,ti=0,co=0;
-  const body=rows.map(p=>{const c=p.sales*rate/100;n+=p.n;sa+=p.sales;ti+=p.tips;co+=c;return `<tr><td>${esc(p.name)}</td><td>${p.n}</td><td>${money(p.sales)}</td><td>${money(p.tips)}</td><td>${money(c)}</td><td>${money(p.tips+c)}</td></tr>`}).join("");
-  $("earn").innerHTML=rows.length?`<tr><th>Server</th><th>Tables</th><th>Sales</th><th>Tips</th><th>Comm.</th><th>Earned</th></tr>${body}<tr class="sum"><td>Total</td><td>${n}</td><td>${money(sa)}</td><td>${money(ti)}</td><td>${money(co)}</td><td>${money(ti+co)}</td></tr>`:'<tr><td class="none">Earnings appear here as tables are closed and paid today.</td></tr>';
+  const body=rows.map(p=>{const c=p.sales*COMMISSION;n+=p.n;sa+=p.sales;ti+=p.tips;co+=c;return `<tr><td>${esc(p.name)}</td><td>${p.n}</td><td>${money(p.sales)}</td><td>${money(p.tips)}</td><td>${money(c)}</td><td>${money(p.tips+c)}</td><td>${money(p.sales-c)}</td></tr>`}).join("");
+  $("earn").innerHTML=rows.length?`<tr><th>Server</th><th>Tables</th><th>Sales</th><th>Tips</th><th>Comm. 40%</th><th>Server earns</th><th>Business 60%</th></tr>${body}<tr class="sum"><td>Total</td><td>${n}</td><td>${money(sa)}</td><td>${money(ti)}</td><td>${money(co)}</td><td>${money(ti+co)}</td><td>${money(sa-co)}</td></tr>`:'<tr><td class="none">Earnings appear here as tables are closed and paid today.</td></tr>';
 }
 
 /* ---- sync with the Worker ---- */
@@ -235,7 +234,6 @@ $("sadd").addEventListener("click",addServer);
 $("sname").addEventListener("keydown",e=>{if(e.key==="Enter")addServer()});
 $("roster").addEventListener("click",e=>{const b=e.target.closest("[data-rm]");if(b)send({type:"server-",id:b.dataset.rm})});
 $("server").addEventListener("change",()=>send({type:"assign",id:cur().id,sid:$("server").value}));
-$("comm").addEventListener("input",()=>send({type:"comm",v:parseFloat($("comm").value)||0}));
 $("tadd").addEventListener("click",addTable);
 $("tname").addEventListener("keydown",e=>{if(e.key==="Enter")addTable()});
 $("tabs").addEventListener("click",e=>{const b=e.target.closest("[data-id]");if(!b)return;active=b.dataset.id;render()});
