@@ -13,11 +13,9 @@ export class Emerald{
       apply(S,op);S.v++;
       await this.ctx.storage.put("s",S);
     }
-    return Response.json(S);
+    return Response.json({...S,build:"servers-2"}); // "build" proves which code version is live
   }
 }
-
-
 
 export default{
   async fetch(req,env){
