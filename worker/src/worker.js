@@ -28,9 +28,11 @@ export default{
     if(req.method==="OPTIONS")return new Response(null,{status:204,headers:cors});
     const u=new URL(req.url);
     let res;
-    if(!u.pathname.startsWith("/api/"))res=new Response("Not found",{status:404});
-    else if(env.STAFF_PIN&&req.headers.get("x-pin")!==env.STAFF_PIN)res=new Response("PIN required",{status:401});
-    else res=await env.EMERALD.get(env.EMERALD.idFromName("main")).fetch(req);
+    try{
+      if(!u.pathname.startsWith("/api/"))res=new Response("Not found",{status:404});
+      else if(env.STAFF_PIN&&req.headers.get("x-pin")!==env.STAFF_PIN)res=new Response("PIN required",{status:401});
+      else res=await env.EMERALD.get(env.EMERALD.idFromName("main")).fetch(req);
+    }catch(e){res=new Response("Worker error: "+e.message,{status:500})}
     res=new Response(res.body,res);
     for(const k in cors)res.headers.set(k,cors[k]);
     return res;
