@@ -1,5 +1,5 @@
 {
-  "name": "emerald-tabs",
+  "name": "emerald",
   "main": "src/worker.js",
   "compatibility_date": "2025-09-01",
   "vars": { "ALLOWED_ORIGIN": "https://option2.live" },
