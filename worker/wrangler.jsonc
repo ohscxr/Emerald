@@ -2,7 +2,7 @@
   "name": "emerald-tabs",
   "main": "src/worker.js",
   "compatibility_date": "2025-09-01",
-  "vars": { "ALLOWED_ORIGIN": "https://ohscxr.github.io/" },
+  "vars": { "ALLOWED_ORIGIN": "https://option2.live" },
   "durable_objects": { "bindings": [{ "name": "EMERALD", "class_name": "Emerald" }] },
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Emerald"] }]
 }
