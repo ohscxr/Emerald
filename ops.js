@@ -1,36 +1,37 @@
 export const MENU=[
 {n:"Limited Edition",i:[
-["Seared King Scallops","Cauliflower purée, brown butter, toasted hazelnuts, herb oil",60],
-["Osso Buco alla Milanese","Braised veal shank, saffron risotto, gremolata, red wine jus",90],
-["Dark Chocolate & Black Cherry Mousse","Cherry compote, chocolate biscuit, edible gold leaf",45],
-["Midnight Veil Cocktail","Gin, blackberry liqueur, elderflower, lemon, sparkling champagne",55]]},
+["Baked Camembert en Croûte","Warm camembert wrapped in golden puff pastry, served with cranberry compote and toasted walnuts",60],
+["Turkey Roulade","Herb stuffed turkey breast with cranberry jus, roasted potatoes and buttered greens",90],
+["Chestnut Mont Blanc","A crisp meringue base topped with whipped vanilla cream and sweet chestnut purée, finished with a dusting of icing sugar",45],
+["Frosted Pear Martini","A delicate blend of pear vodka, elderflower liqueur and fresh lemon, shaken until chilled and served with a pear garnish",55],
+["Frosted Pear Martini","A blend of Madagascan vanilla, spiced gingerbread, caramel and silky cream, delicately shaken and served chilled. Finished with a cinnamon dusted vanilla foam",55]]},
 {n:"Appetizer",i:[
-["Rosemary Focaccia","Italian flatbread with fresh rosemary and coarse sea salt",45],
-["Calamares","Crispy squid, sea salt, white pepper, garlic, chilli, garlic aioli",45],
-["Caviar Toast","Brioche with butter, crème fraîche and caviar",60]]},
+["Rosemary Focaccia","A classic Italian flatbread topped with fresh rosemary leaves and coarse sea salt",45],
+["Calamares","Crispy squid tossed with sea salt, cracked white pepper, garlic, and fresh chilli, served with garlic aioli",45],
+["Caviar Toast","Brioche topped with butter, crème fraîche and caviar",60]]},
 {n:"Entrée",i:[
-["Filet Mignon","Tender steak with garlic mashed potatoes and seasonal vegetables",90],
-["Duck à l’Orange","Roasted duck breast with orange glaze and vegetables",80],
-["Grilled Lobster Tails","Butterflied tails with garlic & herb butter",80],
-["Chicken Supreme","Herb roasted chicken breast, creamy potatoes and vegetables",70]]},
+["Filet Mignon","A premium, tender steak with garlic mashed potatoes and seasonal vegetables",90],
+["Duck à l’Orange","Roasted duck breast served with orange glaze and vegetables",80],
+["Grilled Lobster Tails","Butterflied lobster tails cooked over a grill and served with garlic & herb butter",80],
+["Chicken Supreme","Herb roasted chicken breast with creamy potatoes and vegetables",70]]},
 {n:"Dessert",i:[
-["Sticky Toffee Pudding","Date sponge, warm toffee sauce, vanilla ice cream",45],
-["Pink Champagne Cake","Champagne infused cake with whipped vanilla buttercream",45],
-["Lemon Meringue Pie","Shortened pastry, lemon curd, meringue, chocolate shavings",45]]},
+["Dark Chocolate & Black Cherry Mousse","Dark chocolate mousse filled with black cherry compote, resting on a delicate chocolate biscuit, finished with edible gold leaf",45],
+["Pink Champagne Cake","A champagne infused cake with whipped vanilla buttercream",45],
+["Lemon Meringue Pie","A dessert pie consisting of a shortened pastry base filled with lemon curd and topped with meringue and chocolate shavings",45]]},
 {n:"Alcoholic",i:[
-["Espresso Martini","Espresso, coffee liqueur and vodka",55],
-["Aperol Spritz","Aperol, Prosecco and soda water",55],
-["White Russian","Vodka, coffee liqueur and cream over ice",55],
-["Glass of Red Wine","Marlowe Syrah",35],
-["Glass of White Wine","Marlowe Riesling",35],
-["Glass of Champagne","Bleuter’d Champagne",40],
-["Bottle of Red Wine","Marlowe Syrah",130],
-["Bottle of White Wine","Marlowe Riesling",130],
-["Bottle of Champagne","Bleuter’d Champagne",150]]},
+["Espresso Martini","Espresso, coffee liqueur, and vodka, served in a martini glass",55],
+["Aperol Spritz","A sparkling wine-based cocktail consisting of Aperol, Prosecco and soda water",55],
+["White Russian","A cocktail made with vodka, coffee liqueur and cream served with ice",55],
+["Glass of Red Wine","A glass of the Marlowe Syrah red wine",35],
+["Glass of White Wine","A glass of the Marlowe Riesling white wine",35],
+["Glass of Champagne","A glass of the Bleuter’d Champagne",40],
+["Bottle of Red Wine","A bottle of the Marlowe Syrah red wine",130],
+["Bottle of White Wine","A bottle of the Marlowe Riesling white wine",130],
+["Bottle of Champagne","A bottle of the Bleuter’d Champagne",150]]},
 {n:"Non Alcoholic",i:[
-["Cranberry Spritz","Cranberry juice and sparkling water",40],
-["Roy Rogers","Cola, grenadine syrup, maraschino cherry",40],
-["Elderflower Fizz","Sparkling water and elderflower syrup",40]]}
+["Cranberry Spritz","A refreshing non-alcoholic drink containing cranberry juice and sparkling water",40],
+["Roy Rogers","A non-alcoholic mixed drink made with cola and grenadine syrup, garnished with a maraschino cherry",40],
+["Elderflower Fizz","A non-alcoholic drink made with sparkling water and elderflower syrup",40]]}
 ];
 
 // Flat split: servers keep 40% of sales as commission, the business keeps 60%.
