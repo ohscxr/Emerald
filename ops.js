@@ -4,7 +4,7 @@ export const MENU=[
 ["Turkey Roulade","Herb stuffed turkey breast with cranberry jus, roasted potatoes and buttered greens",90],
 ["Chestnut Mont Blanc","A crisp meringue base topped with whipped vanilla cream and sweet chestnut purée, finished with a dusting of icing sugar",45],
 ["Frosted Pear Martini","A delicate blend of pear vodka, elderflower liqueur and fresh lemon, shaken until chilled and served with a pear garnish",55],
-["Frosted Pear Martini","A blend of Madagascan vanilla, spiced gingerbread, caramel and silky cream, delicately shaken and served chilled. Finished with a cinnamon dusted vanilla foam",55]]},
+["Gingerbread Noël","A blend of Madagascan vanilla, spiced gingerbread, caramel and silky cream, delicately shaken and served chilled. Finished with a cinnamon dusted vanilla foam",45]]},
 {n:"Appetizer",i:[
 ["Rosemary Focaccia","A classic Italian flatbread topped with fresh rosemary leaves and coarse sea salt",45],
 ["Calamares","Crispy squid tossed with sea salt, cracked white pepper, garlic, and fresh chilli, served with garlic aioli",45],
